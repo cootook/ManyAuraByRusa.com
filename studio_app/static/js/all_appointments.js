@@ -173,7 +173,7 @@ function create_card_for_appointment(appointment) {
   card_cancel_btn.dataset.client = appointment.client_name + " " + appointment.client_tel
   card_cancel_btn.dataset.message = appointment.description
   card_cancel_btn.textContent = "Cancel"
-  if (appointment.done) {
+  if (appointment.done || appointment.canceled) {
     card_cancel_btn.disabled = true
   }
   card_second_row_btn.appendChild(card_cancel_btn)
