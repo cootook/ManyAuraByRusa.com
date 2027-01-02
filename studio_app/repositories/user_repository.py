@@ -91,12 +91,16 @@ class UserRepository(BaseRepository):
         
         if not user_exists_by_phone:
             user = self.get_user_by_email(default_user_data['email'])
+            if user.has_role("admin"):
+                return user
             return self.update_user_data(
                 user,
                 tel=phone
             )
             
         user = self.get_user_by_tel(phone)
+        if user.has_role("admin"):
+            return user
         return self.update_user_data(
             user,
             **default_user_data

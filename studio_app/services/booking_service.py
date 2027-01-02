@@ -34,7 +34,8 @@ class Booking:
         self.client_phone = client_phone
         self.client_name = client_name
         self.client = self.user_repo.get_or_create_and_update_user_by_phone(self.client_phone) #set name for client
-        self.user_repo.update_user_data(self.client, name=client_name)
+        if not self.client.has_role("admin"):
+            self.user_repo.update_user_data(self.client, name=client_name)
         self.client_is_logged_in = self.user_service.login_by_id(self.client.id)
         self.is_slot_open = self.slot_repo.is_open(self.slot, self.date, self.time)
         self.list_of_services = list_of_services
